@@ -40,7 +40,7 @@ Everything in a vessel is described relative to the vessel's local coordinate sy
 
 The key method of a vessel is `LBSailSim.Vessel#updateForces`. This is called each simulation cycle to update the forces applied to the vessel by its components. This is where the sails and hydrofoils figure out the aerodynamic and hydrodynamic forces.
 
-The forces are only calculated and stored, they are not actually applied to the vessel. It is up to the physics engine used to apply the forces. The forces are retrievable via `LBPhysics.RigidBody#getResultant', which returns a force resultant `LBPhysics.Resultant3D` (a force, application point, and moment).
+The forces are only calculated and stored, they are not actually applied to the vessel. It is up to the physics engine used to apply the forces. The forces are retrievable via `LBPhysics.RigidBody#getResultant`, which returns a force resultant `LBPhysics.Resultant3D` (a force, application point, and moment).
 
 
 ## Using Phaser P2 Physics as the Physics Engine
@@ -53,7 +53,7 @@ The forces are only calculated and stored, they are not actually applied to the 
 There are two main phases in `LBPhaser.P2Link`'s operation:
 
 * `LBPhaser.P2Link#updateFromP2`, which updates the rigid body object's 3D state (i.e. position and orientation) from the P2 body's state.
-* 'LBPhaser.P2Link#applyToP2` which applies the rigid body's forces to the P2 body.
+* `LBPhaser.P2Link#applyToP2` which applies the rigid body's forces to the P2 body.
 
 `LBSailSim.P2Env#update` conveniently handles both these calls.
 
@@ -63,7 +63,7 @@ Of course, since P2 is a 2D physics engine, only the x-y plane is used when pass
 
 * Phaser display objects may be attached to child rigid bodies
 * Force arrows may be displayed for the rigid bodies and their children.
-* A callback function may be assigned to child rigid bodies, which is called whenever the display objects are updated.
+* A callback object may be assigned to child rigid bodies, which has methods that are called whenever the display objects are updated.
 
 These features apply to the main rigid body as well as the child rigid bodies.
 
@@ -71,9 +71,10 @@ To associate a Phaser display object such as a `Phaser.Sprite` with a child rigi
 
 To associate a force arrow with a child rigid body, add a property to the child rigid body with the name `LBPhaser.P2Link.forceArrowProperty` whose value is a `LBPhaser.Arrow` object.
 
-To associate a callback function with a child rigid body, add a property to the child rigid body with the name `LBPhaser.P2Link.callbackProperty`. This function has the signature:
+To associate a callback object with a child rigid body, add a property to the child rigid body with the name `LBPhaser.P2Link.callbackProperty`. This object should have the following functions:
 
-    function(topRigidBody, rigidBody);
+    displayObjectsUpdated = function(topRigidBody, rigidBody) {
+    }
 
 where `topRigidBody` is the top-level rigid body, that is, the one that was added to the `LBPhaser.P2Link` object, while `rigidBody` is the child rigid body the function is being called on, which may be `topRigidBody`.
 
