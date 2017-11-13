@@ -1,5 +1,6 @@
 # Welcome to the bythelee wiki!
 
+**NOTE:** This is very out of date!
 This wiki contains the development documentation for the bythelee project.
 
 ## Overview
