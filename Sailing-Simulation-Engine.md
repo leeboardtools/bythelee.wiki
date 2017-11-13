@@ -1,3 +1,5 @@
+**NOTE:** This is very out of date!
+
 The sailing simulation engine's source files are found in [public\_html/js/leeboard/sailsim](https://github.com/leeboardtools/bythelee/tree/master/public_html/js/leeboard/sailsim).
 
 ## LBSailSim.Env
